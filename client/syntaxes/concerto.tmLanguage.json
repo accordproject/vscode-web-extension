@@ -52,9 +52,11 @@
 			]
 		},
 		"concerto-declaration": {
-			"name": "keyword.control.flow.concerto",
-			"match": "\\b(asset|transaction|participant|enum|map|concept|event|scalar)\\b",
-			"patterns": []
+			"match": "\\b(asset|transaction|participant|enum|map|concept|event|scalar)\\b(?:\\s+([\\p{L}_$][\\p{L}\\p{N}_$]*))?",
+			"captures": {
+				"1": { "name": "keyword.control.flow.concerto" },
+				"2": { "name": "entity.name.type.concerto" }
+			}
 		},
 		"concerto-abstract-type": {
 			"name": "storage.modifier.concerto",
@@ -62,9 +64,12 @@
 			"patterns": []
 		},
 		"concerto-class-extension": {
-			"name": "storage.modifier.concerto",
-			"match": "\\b(extends)\\b",
-			"patterns": []
+			"match": "\\b(extends)\\b(?:\\s+(?:(String|Integer|Long|Double|Boolean|DateTime)\\b|([\\p{L}_$][\\p{L}\\p{N}_$]*)))?",
+			"captures": {
+				"1": { "name": "storage.modifier.concerto" },
+				"2": { "name": "support.class.builtin.concerto" },
+				"3": { "name": "entity.name.type.concerto" }
+			}
 		},
 		"concerto-identified-by-field": {
 			"name": "storage.modifier.concerto",
@@ -72,14 +77,22 @@
 			"patterns": []
 		},
 		"concerto-relationship-declaration": {
-			"name": "storage.type.property.concerto",
-			"match": "\\B(-->)\\B",
-			"patterns": []
+			"match": "\\B(-->)\\B(?:\\s+([\\p{L}_$][\\p{L}\\p{N}_$]*)(?:\\[\\])?\\s+([\\p{L}_$][\\p{L}\\p{N}_$]*))?",
+			"captures": {
+				"1": { "name": "storage.type.property.concerto" },
+				"2": { "name": "entity.name.type.concerto" },
+				"3": { "name": "variable.other.readwrite.concerto" }
+			}
 		},
 		"concerto-field-declaration": {
-			"name": "storage.type.property.concerto",
-			"match": "\\b(o)\\b",
-			"patterns": []
+			"match": "\\b(o)\\b(?:\\s+(?:(String|Integer|Long|Double|Boolean|DateTime)\\b(?:\\[\\])?(?:\\s+([\\p{L}_$][\\p{L}\\p{N}_$]*))?|([\\p{L}_$][\\p{L}\\p{N}_$]*)(?:\\[\\])?\\s+([\\p{L}_$][\\p{L}\\p{N}_$]*)))?",
+			"captures": {
+				"1": { "name": "storage.type.property.concerto" },
+				"2": { "name": "support.class.builtin.concerto" },
+				"3": { "name": "variable.other.readwrite.concerto" },
+				"4": { "name": "entity.name.type.concerto" },
+				"5": { "name": "variable.other.readwrite.concerto" }
+			}
 		},
 		"concerto-field-qualifier": {
 			"name": "storage.type.property.concerto",
